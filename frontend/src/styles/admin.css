@@ -132,7 +132,7 @@ tr.sel td { background: #fdf2f4; }
 .evpreview .evlogos img { max-width: 40%; }
 
 /* ===== v9: bảng nhân viên / kết quả gọn, hạn chế cuộn ngang; nút biểu tượng ===== */
-table.fixed { table-layout: fixed; min-width: 860px; }
+table.fixed { table-layout: fixed; min-width: 980px; }
 table.fixed th, table.fixed td { padding: .45em .5em; overflow: hidden; text-overflow: ellipsis; }
 table.fixed td input, table.fixed td select { width: 100%; min-width: 0; padding: .35em .45em; }
 table.fixed td.act { overflow: visible; }
@@ -151,13 +151,17 @@ col.w-act { width: 9em; } col.w-act2 { width: 10.5em; }
 .admin .top .iconbtn:hover { background: #ffffff2e; color: var(--gold2); }
 
 /* bảng kết quả (10 cột): cột hẹp hơn để cột Họ tên còn chỗ; màn hình quá hẹp thì cuộn thay vì bóp nhỏ */
-table.fixed.res { min-width: 1000px; }
+table.fixed.res { min-width: 1120px; }
 table.res col.w-cb { width: 2.4em; } table.res col.w-no { width: 2.6em; } table.res col.w-photo { width: 3.2em; }
 table.res col.w-ticket, table.res col.w-code { width: 6.5em; }
 table.res col.w-dept, table.res col.w-prize2, table.res col.w-time { width: 8em; }
 table.res col.w-act2 { width: 9em; }
-table.res td:nth-child(9) { white-space: normal; font-size: .85em; }
+table.res td:nth-child(10) { white-space: normal; font-size: .85em; }
 
 /* ảnh đại diện trong bảng: cỡ cố định, không phụ thuộc cỡ chữ của ô chữ cái viết tắt */
 .admin td .av { width: 2.4rem; height: 2.4rem; }
 .admin td .av.ph { font-size: 1rem; }
+
+col.w-unit { width: 8.5em; }
+.winrow + .winrow { margin-top: .4em; }
+.winrow small { display: block; opacity: .65; }

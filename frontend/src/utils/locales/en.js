@@ -84,7 +84,7 @@ export default {
 
   'emp.ticket': 'Draw code', 'emp.ticketCount': 'With draw code',
   'emp.ticketRule': 'Draw codes are in use: only people who have a draw code can be drawn.',
-  'emp.importBtn': 'Import Excel', 'emp.importHint': 'Columns are matched by the header in row 1 (Code, Full name, Department, Draw code). Without a header, this order is used.',
+  'emp.importBtn': 'Import Excel', 'emp.importHint': 'Columns are matched by the header in row 1 (Code, Full name, Department, Draw code, Unit). Without a header, this order is used.',
   'emp.tkTitle': 'Add draw codes handed out on stage',
   'emp.tkIntro': 'Use this when draw codes are handed out live and not linked to an employee. After someone wins, go to the Winners tab to fill in their details or link them to an existing employee.',
   'emp.tkRange': 'Generate a number range', 'emp.tkPaste': 'Paste a list of codes', 'emp.tkPrefix': 'Prefix (e.g. A)',
@@ -124,4 +124,5 @@ export default {
   'event.line1': 'Text line 1', 'event.line1Ph': 'e.g. Annual Review Conference 2025',
   'event.line2': 'Text line 2', 'event.line2Ph': 'e.g. Lucky Draw',
   'event.saved': 'Event info saved', 'event.preview': 'Preview on the draw screen', 'event.empty': 'No event info yet.',
+  'emp.unit': 'Unit', 'emp.noUnit': 'No unit', 'emp.auto': 'Automatic', 'emp.manual': 'Manual', 'picker.autoPrize': 'Automatic prize won', 'unit.club': 'Club', 'unit.hotel': 'Hotel', 'unit.corp': 'Head office',
 };

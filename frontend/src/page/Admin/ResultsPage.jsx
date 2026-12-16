@@ -5,6 +5,8 @@ import { ResultService, EmployeeService } from '../../services/Services.jsx';
 import Avatar from '../../components/Shared/Avatar.jsx';
 import Pager from '../../components/Shared/Pager.jsx';
 import { useConfirm } from '../../components/Shared/ConfirmDialog.jsx';
+import UnitSelect from '../../components/Shared/UnitSelect.jsx';
+import { allWins, winOf } from '../../helpers/draw.js';
 import { fold } from '../../helpers/text.js';
 
 const PAGE_SIZE = 30; // số kết quả mỗi trang
@@ -17,33 +19,35 @@ export default function ResultsPage() {
   const { employees, prizes } = state;
   const [q, setQ] = useState('');
   const [prizeId, setPrizeId] = useState('');
-  const [sel, setSel] = useState([]);
+  const [sel, setSel] = useState([]);       // win_id đã tick
   const [edit, setEdit] = useState(null);
   const [link, setLink] = useState(null); // { id, target }
   const [page, setPage] = useState(0);
 
   const results = useMemo(() => {
     const order = Object.fromEntries(prizes.map((p, i) => [p.id, i]));
-    return employees
-      .filter((e) => e.prize_id && e.confirmed)
+    return allWins(employees)
+      .filter((e) => e.confirmed)
       .sort((a, b) => order[a.prize_id] - order[b.prize_id] || String(a.won_at).localeCompare(String(b.won_at)) || a.id - b.id);
   }, [employees, prizes]);
 
   // Nhân viên có sẵn trong danh sách, chưa có giải và chưa có mã dự thưởng: dùng để gắn cho người trúng chỉ có mã
-  const linkable = employees.filter((e) => !e.prize_id && !e.ticket_code && e.code);
+  const candidates = employees.filter((e) => !e.ticket_code && e.code);
+  // không gắn vào người đã có giải cùng hình thức
+  const linkableFor = (row) => candidates.filter((c) => row.wins.every((w) => !winOf(c, w.mode)));
 
   const list = results.filter((e) =>
     (!prizeId || e.prize_id === +prizeId) &&
-    fold([e.ticket_code, e.code, e.name, e.department].filter(Boolean).join(' ')).includes(fold(q.trim())));
+    fold([e.ticket_code, e.code, e.name, e.department, e.unit && t('unit.' + e.unit)].filter(Boolean).join(' ')).includes(fold(q.trim())));
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const cur = Math.min(page, pages - 1);
   const rows = list.slice(cur * PAGE_SIZE, (cur + 1) * PAGE_SIZE);
   // ô chọn ở tiêu đề: chọn / bỏ chọn các dòng của trang hiện tại (các dòng đã chọn ở trang khác vẫn được giữ)
-  const allSelected = rows.length > 0 && rows.every((e) => sel.includes(e.id));
+  const allSelected = rows.length > 0 && rows.every((e) => sel.includes(e.win_id));
 
   const toggle = (id) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
-  const toggleAll = () => setSel(allSelected ? sel.filter((id) => !rows.some((e) => e.id === id)) : [...new Set([...sel, ...rows.map((e) => e.id)])]);
-  const selectAllFiltered = () => setSel(list.map((e) => e.id)); // tất cả kết quả đang lọc, mọi trang
+  const toggleAll = () => setSel(allSelected ? sel.filter((id) => !rows.some((e) => e.win_id === id)) : [...new Set([...sel, ...rows.map((e) => e.win_id)])]);
+  const selectAllFiltered = () => setSel(list.map((e) => e.win_id)); // tất cả kết quả đang lọc, mọi trang
   const run = async (fn, ok) => { try { await fn(); notify(ok); } catch (e) { notify(e.message, true); } };
 
   const del = async () => {
@@ -89,37 +93,38 @@ export default function ResultsPage() {
           <table className="fixed res">
             <colgroup>
               <col className="w-cb" /><col className="w-no" /><col className="w-photo" /><col className="w-ticket" /><col className="w-code" />
-              <col /><col className="w-dept" /><col className="w-prize2" /><col className="w-time" /><col className="w-act2" />
+              <col /><col className="w-dept" /><col className="w-unit" /><col className="w-prize2" /><col className="w-time" /><col className="w-act2" />
             </colgroup>
             <thead>
               <tr>
                 <th><input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label={t('picker.selectAll')} /></th>
                 <th>{t('res.no')}</th><th>{t('emp.photo')}</th><th>{t('emp.ticket')}</th><th>{t('emp.code')}</th><th>{t('emp.name')}</th>
-                <th>{t('emp.department')}</th><th>{t('res.prize')}</th><th>{t('res.time')}</th><th></th>
+                <th>{t('emp.department')}</th><th>{t('emp.unit')}</th><th>{t('res.prize')}</th><th>{t('res.time')}</th><th></th>
               </tr>
             </thead>
             <tbody>
               {rows.map((e, i) => {
-                const ed = edit && edit.id === e.id;
-                const lk = link && link.id === e.id;
+                const ed = edit && edit.win_id === e.win_id;
+                const lk = link && link.win_id === e.win_id;
                 const ticketOnly = !e.code && !e.name;
                 return (
-                  <tr key={e.id} className={sel.includes(e.id) ? 'sel' : ''}>
-                    <td><input type="checkbox" checked={sel.includes(e.id)} onChange={() => toggle(e.id)} /></td>
+                  <tr key={e.win_id} className={sel.includes(e.win_id) ? 'sel' : ''}>
+                    <td><input type="checkbox" checked={sel.includes(e.win_id)} onChange={() => toggle(e.win_id)} /></td>
                     <td>{cur * PAGE_SIZE + i + 1}</td>
                     <td><Avatar p={e} /></td>
                     <td><b>{e.ticket_code}</b></td>
                     <td>{ed ? <input value={edit.code || ''} onChange={field('code')} /> : e.code}</td>
                     <td>{ed ? <input value={edit.name || ''} onChange={field('name')} /> : (e.name || <em className="muted">{t('common.unknown')}</em>)}</td>
                     <td>{ed ? <input value={edit.department || ''} onChange={field('department')} /> : e.department}</td>
-                    <td>{e.prize_name}</td><td>{e.won_at}</td>
+                    <td>{ed ? <UnitSelect value={edit.unit} onChange={field('unit')} /> : e.unit && t('unit.' + e.unit)}</td>
+                    <td>{e.prize_name} <small className="muted">({t('emp.' + e.mode)})</small></td><td>{e.won_at}</td>
                     <td className="act">
                       {ed ? (<><button className="btn small" onClick={save}>{t('common.save')}</button> <button className="btn ghost small" onClick={() => setEdit(null)}>{t('common.cancel')}</button></>)
                         : lk ? (
                           <>
                             <select value={link.target || ''} onChange={(x) => setLink({ ...link, target: x.target.value })}>
                               <option value="">{t('res.linkPick')}</option>
-                              {linkable.map((c) => <option key={c.id} value={c.id}>{c.code} – {c.name}</option>)}
+                              {linkableFor(e).map((c) => <option key={c.id} value={c.id}>{c.code} – {c.name}</option>)}
                             </select>{' '}
                             <button className="btn small" disabled={!link.target} onClick={doLink}>{t('res.linkBtn')}</button>{' '}
                             <button className="btn ghost small" onClick={() => setLink(null)}>{t('common.cancel')}</button>
@@ -127,7 +132,7 @@ export default function ResultsPage() {
                         ) : (
                           <>
                             <button className="btn ghost small" onClick={() => setEdit({ ...e })}>{ticketOnly ? t('res.fillInfo') : t('common.edit')}</button>{' '}
-                            {ticketOnly && linkable.length > 0 && <button className="btn ghost small" onClick={() => setLink({ id: e.id, target: '' })}>{t('res.link')}</button>}
+                            {ticketOnly && linkableFor(e).length > 0 && <button className="btn ghost small" onClick={() => setLink({ id: e.id, win_id: e.win_id, target: '' })}>{t('res.link')}</button>}
                           </>
                         )}
                     </td>

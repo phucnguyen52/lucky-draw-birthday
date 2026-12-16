@@ -1457,3 +1457,8 @@ button.gold.start.is-disabled:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Dòng chữ sự kiện: giữ xuống hàng như khi nhập ở trang quản trị */
+.evt {
+  white-space: pre-line;
+}

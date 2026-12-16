@@ -40,7 +40,7 @@ export default {
   'emp.awarded': '已颁奖并显示在大屏上', 'emp.revoked': '已撤销结果',
   'emp.ticket': '抽奖码', 'emp.ticketCount': '已有抽奖码',
   'emp.ticketRule': '当前名单使用抽奖码：只有持有抽奖码的人才能参与抽奖。',
-  'emp.importBtn': '导入 Excel', 'emp.importHint': '系统按第 1 行的标题识别列（员工编号、姓名、部门、抽奖码）；没有标题时按此顺序读取。',
+  'emp.importBtn': '导入 Excel', 'emp.importHint': '系统按第 1 行的标题识别列（员工编号、姓名、部门、抽奖码、单位）；没有标题时按此顺序读取。',
   'emp.tkTitle': '添加现场发放的抽奖码',
   'emp.tkIntro': '适用于抽奖码在现场直接发放、尚未关联员工的情况。有人中奖后，请到“中奖名单”页填写其信息，或关联到已有员工。',
   'emp.tkRange': '按数字范围生成', 'emp.tkPaste': '粘贴抽奖码列表', 'emp.tkPrefix': '前缀（如 A）',
@@ -113,4 +113,5 @@ export default {
   'event.line1': '文字第 1 行', 'event.line1Ph': '例如：2025 年度总结大会',
   'event.line2': '文字第 2 行', 'event.line2Ph': '例如：幸运抽奖',
   'event.saved': '活动信息已保存', 'event.preview': '在抽奖大屏上的预览', 'event.empty': '暂无活动信息。',
+  'emp.unit': '单位', 'emp.noUnit': '未选择单位', 'emp.auto': '自动', 'emp.manual': '手动', 'picker.autoPrize': '已中的自动奖项', 'unit.club': '俱乐部', 'unit.hotel': '酒店', 'unit.corp': '总公司',
 };

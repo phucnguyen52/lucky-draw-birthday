@@ -5,6 +5,7 @@ import { img } from '../../helpers/url.js';
 import { toInputDate } from '../../helpers/time.js';
 import { EMPTY_PRIZE } from '../../utils/Constants.jsx';
 import { useConfirm } from '../../components/Shared/ConfirmDialog.jsx';
+import { winOf } from '../../helpers/draw.js';
 import ManualPicker from './ManualPicker.jsx';
 import FileButton from '../../components/Shared/FileButton.jsx';
 
@@ -26,7 +27,7 @@ export default function PrizeCard({ prize, state, notify }) {
   const upImg = (file) => file && run(() => PrizeService.uploadImage(prize.id, file), t('prize.imageUpdated'));
   const publish = () => run(() => PrizeService.draw(prize.id, sel), t('prize.published')).then(() => { setSel([]); setPicking(false); });
 
-  const eligible = state.employees.filter((e) => !e.prize_id);
+  const eligible = state.employees.filter((e) => !winOf(e, 'manual')); // đã trúng giải tự động vẫn được chọn
   const pct = prize ? Math.round((prize.awarded / prize.total_qty) * 100) : 0;
 
   return (

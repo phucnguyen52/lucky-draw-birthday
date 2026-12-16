@@ -31,7 +31,8 @@ export async function download(path, filename) {
   a.click();
 }
 
-export const StateService = { get: () => request('/state') };
+export const StateService = { // Trang quản trị lấy bản đầy đủ (có đơn vị); màn hình quay thưởng lấy bản công khai
+  get: () => request(location.pathname.startsWith('/admin') && getToken() ? '/admin/state' : '/state') };
 
 export const AuthService = { login: (body) => request('/login', { method: 'POST', body }) };
 
@@ -40,7 +41,7 @@ export const EmployeeService = {
   update: (id, body) => request('/employees/' + id, { method: 'PUT', body }),
   remove: (id) => request('/employees/' + id, { method: 'DELETE' }),
   uploadAvatar: (id, file) => request(`/employees/${id}/avatar`, { method: 'POST', form: fileForm(file) }),
-  setPrize: (id, prizeId) => request(`/employees/${id}/prize`, { method: 'PUT', body: { prizeId: prizeId || null } }),
+  setPrize: (id, mode, prizeId) => request(`/employees/${id}/prize`, { method: 'PUT', body: { mode, prizeId: prizeId || null } }),
   addTickets: (codes) => request('/employees/tickets', { method: 'POST', body: { codes } }),
   link: (id, targetId) => request(`/employees/${id}/link`, { method: 'POST', body: { targetId } }),
   importExcel: (file, mode) => request('/employees/import', { method: 'POST', form: fileForm(file, { mode }) }),
@@ -62,7 +63,7 @@ export const DrawService = {
 };
 
 export const ResultService = {
-  bulkDelete: (employeeIds) => request('/results/bulk-delete', { method: 'POST', body: { employeeIds } }),
+  bulkDelete: (winIds) => request('/results/bulk-delete', { method: 'POST', body: { winIds } }),
   exportExcel: () => download('/results/export', 'ket-qua-trung-thuong.xlsx'),
 };
 

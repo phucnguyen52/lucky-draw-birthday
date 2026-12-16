@@ -13,7 +13,7 @@ const vi = {
   prizeName: 'Cần nhập tên giải thưởng',
   prizeEmpty: 'Giải thưởng đã được trao hết',
   tooMany: (p) => `Chỉ còn ${p.remaining} giải, không thể trao cho ${p.count} người`,
-  winnersInvalid: 'Có nhân viên không tồn tại hoặc đã trúng giải khác',
+  winnersInvalid: 'Có nhân viên không tồn tại hoặc đã trúng giải cùng hình thức',
   noEligible: 'Không còn nhân viên đủ điều kiện quay thưởng',
   manualNeedPick: 'Giải thủ công: hãy chọn người trúng thưởng',
   qtyBelow: (p) => `Đã trao ${p.awarded} giải, tổng số lượng không được nhỏ hơn`,
@@ -29,7 +29,11 @@ const vi = {
   invalidBackup: 'File sao lưu không hợp lệ',
   sysError: (p) => `Lỗi hệ thống: ${p.message}`,
   xlEmployees: 'Nhân viên', xlCode: 'Mã NV', xlName: 'Họ tên', xlDept: 'Bộ phận', xlPrize: 'Giải đã trúng',
-  xlResults: 'Kết quả trúng thưởng', xlNo: 'STT', xlTime: 'Thời gian trúng', xlTicket: 'Mã dự thưởng',
+  xlResults: 'Kết quả trúng thưởng', xlSummary: 'Tổng hợp', xlNo: 'STT', xlTime: 'Thời gian trúng', xlTicket: 'Mã dự thưởng',
+  unitInvalid: 'Đơn vị phải là: Câu lạc bộ, Khách sạn hoặc Tổng công ty',
+  unitRows: (p) => `Đơn vị không hợp lệ ở dòng ${p.rows}. Chỉ nhận: Câu lạc bộ, Khách sạn, Tổng công ty`,
+  modeLocked: 'Giải đã có người trúng, không đổi được hình thức quay',
+  xlUnit: 'Đơn vị', unit_club: 'Câu lạc bộ', unit_hotel: 'Khách sạn', unit_corp: 'Tổng công ty', xlAutoPrize: 'Giải tự động', xlManualPrize: 'Giải thủ công',
 };
 const en = {
   notLoggedIn: 'Not signed in or session expired',
@@ -46,7 +50,7 @@ const en = {
   prizeName: 'Prize name is required',
   prizeEmpty: 'This prize has been fully awarded',
   tooMany: (p) => `Only ${p.remaining} prize(s) left, cannot award to ${p.count} people`,
-  winnersInvalid: 'Some employees do not exist or already won another prize',
+  winnersInvalid: 'Some employees do not exist or already won a prize of this draw type',
   noEligible: 'No eligible employees left to draw',
   manualNeedPick: 'Manual prize: please choose the winners',
   qtyBelow: (p) => `${p.awarded} already awarded, total quantity cannot be lower`,
@@ -62,7 +66,11 @@ const en = {
   invalidBackup: 'Invalid backup file',
   sysError: (p) => `System error: ${p.message}`,
   xlEmployees: 'Employees', xlCode: 'Code', xlName: 'Full name', xlDept: 'Department', xlPrize: 'Prize won',
-  xlResults: 'Winners', xlNo: 'No.', xlTime: 'Won at', xlTicket: 'Draw code',
+  xlResults: 'Winners', xlSummary: 'Summary', xlNo: 'No.', xlTime: 'Won at', xlTicket: 'Draw code',
+  unitInvalid: 'Unit must be: Club, Hotel or Head office',
+  unitRows: (p) => `Invalid unit on row(s) ${p.rows}. Allowed: Club, Hotel, Head office`,
+  modeLocked: 'This prize already has winners, its draw mode cannot be changed',
+  xlUnit: 'Unit', unit_club: 'Club', unit_hotel: 'Hotel', unit_corp: 'Head office', xlAutoPrize: 'Automatic prize', xlManualPrize: 'Manual prize',
 };
 const zh = {
   notLoggedIn: '未登录或登录已过期',
@@ -79,7 +87,7 @@ const zh = {
   prizeName: '请输入奖项名称',
   prizeEmpty: '该奖项已全部发完',
   tooMany: (p) => `仅剩 ${p.remaining} 个奖，无法颁发给 ${p.count} 人`,
-  winnersInvalid: '部分员工不存在或已中其他奖项',
+  winnersInvalid: '部分员工不存在或已中过同类型奖项',
   noEligible: '没有符合条件的员工可供抽奖',
   manualNeedPick: '手动奖项：请选择中奖人',
   qtyBelow: (p) => `已颁发 ${p.awarded} 个奖，总数量不能更少`,
@@ -95,7 +103,11 @@ const zh = {
   invalidBackup: '备份文件无效',
   sysError: (p) => `系统错误：${p.message}`,
   xlEmployees: '员工', xlCode: '员工编号', xlName: '姓名', xlDept: '部门', xlPrize: '所获奖项',
-  xlResults: '中奖名单', xlNo: '序号', xlTime: '中奖时间', xlTicket: '抽奖码',
+  xlResults: '中奖名单', xlSummary: '汇总', xlNo: '序号', xlTime: '中奖时间', xlTicket: '抽奖码',
+  unitInvalid: '单位只能是：俱乐部、酒店或总公司',
+  unitRows: (p) => `第 ${p.rows} 行单位无效。仅限：俱乐部、酒店、总公司`,
+  modeLocked: '该奖项已有人中奖，不能更改抽奖方式',
+  xlUnit: '单位', unit_club: '俱乐部', unit_hotel: '酒店', unit_corp: '总公司', xlAutoPrize: '自动奖项', xlManualPrize: '手动奖项',
 };
 const dict = { vi, en, zh };
 

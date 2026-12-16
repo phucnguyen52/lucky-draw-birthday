@@ -20,6 +20,9 @@ exports.update = async (id, b) => {
   const p = normalize(b);
   const awarded = await employeeModel.countByPrize(id);
   if (p.total_qty < awarded) throw new HttpError(400, 'qtyBelow', { awarded });
+  // Đã có người trúng thì không đổi hình thức, nếu không giới hạn 1 tự động + 1 thủ công bị sai
+  const old = await prizeModel.findById(id);
+  if (awarded > 0 && old && old.mode !== p.mode) throw new HttpError(400, 'modeLocked');
   await prizeModel.update(id, p);
   socket.emitChanged();
 };

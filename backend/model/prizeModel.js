@@ -2,8 +2,8 @@ const db = require('../config/db');
 
 exports.findAllWithAwarded = async () =>
   (await db.query(
-    `SELECT p.*, (SELECT COUNT(*) FROM employees e WHERE e.prize_id=p.id) AS awarded,
-            (SELECT COUNT(*) FROM employees e WHERE e.prize_id=p.id AND e.confirmed=1) AS confirmed_count
+    `SELECT p.*, (SELECT COUNT(*) FROM winnings w WHERE w.prize_id=p.id) AS awarded,
+            (SELECT COUNT(*) FROM winnings w WHERE w.prize_id=p.id AND w.confirmed=1) AS confirmed_count
      FROM prizes p ORDER BY p.sort_order, p.id`))[0];
 exports.findById = async (id) => (await db.query('SELECT * FROM prizes WHERE id=?', [id]))[0][0];
 exports.lockById = async (conn, id) => (await conn.query('SELECT * FROM prizes WHERE id=? FOR UPDATE', [id]))[0][0];

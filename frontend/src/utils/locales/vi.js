@@ -84,7 +84,7 @@ export default {
 
   'emp.ticket': 'Mã dự thưởng', 'emp.ticketCount': 'Có mã dự thưởng',
   'emp.ticketRule': 'Danh sách đang dùng mã dự thưởng: chỉ những người có mã dự thưởng mới được quay.',
-  'emp.importBtn': 'Import Excel', 'emp.importHint': 'Hệ thống nhận diện cột theo tiêu đề dòng 1 (Mã NV, Họ tên, Bộ phận, Mã dự thưởng). Không có tiêu đề thì lấy theo thứ tự đó.',
+  'emp.importBtn': 'Import Excel', 'emp.importHint': 'Hệ thống nhận diện cột theo tiêu đề dòng 1 (Mã NV, Họ tên, Bộ phận, Mã dự thưởng, Đơn vị). Không có tiêu đề thì lấy theo thứ tự đó.',
   'emp.tkTitle': 'Thêm mã dự thưởng phát tại sân khấu',
   'emp.tkIntro': 'Dùng khi mã dự thưởng được phát trực tiếp và chưa gắn với nhân viên. Sau khi có người trúng, vào tab Kết quả trúng thưởng để nhập thông tin hoặc gắn với nhân viên có sẵn.',
   'emp.tkRange': 'Tạo theo dải số', 'emp.tkPaste': 'Dán danh sách mã', 'emp.tkPrefix': 'Tiền tố (vd: A)',
@@ -124,4 +124,5 @@ export default {
   'event.line1': 'Dòng chữ 1', 'event.line1Ph': 'Ví dụ: Hội nghị tổng kết cuối năm 2025',
   'event.line2': 'Dòng chữ 2', 'event.line2Ph': 'Ví dụ: Bốc thăm trúng thưởng Lucky Draw',
   'event.saved': 'Đã lưu thông tin sự kiện', 'event.preview': 'Xem trước trên màn hình quay thưởng', 'event.empty': 'Chưa có thông tin sự kiện.',
+  'emp.unit': 'Đơn vị', 'emp.noUnit': 'Chưa chọn đơn vị', 'emp.auto': 'Tự động', 'emp.manual': 'Thủ công', 'picker.autoPrize': 'Giải tự động đã trúng', 'unit.club': 'Câu lạc bộ', 'unit.hotel': 'Khách sạn', 'unit.corp': 'Tổng công ty',
 };

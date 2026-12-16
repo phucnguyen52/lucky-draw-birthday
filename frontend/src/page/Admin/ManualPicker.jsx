@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLang } from '../../services/LanguageContext.jsx';
 import { fold, byTicket } from '../../helpers/text.js';
+import { winOf } from '../../helpers/draw.js';
 
 const LIMIT = 200;
 
@@ -12,10 +13,10 @@ export default function ManualPicker({ employees, max, selected, onChange, onPub
     () => {
       const k = fold(q.trim());
       return [...employees]
-        .filter((e) => !k || fold([e.ticket_code, e.code, e.name, e.department].filter(Boolean).join(' ')).includes(k))
+        .filter((e) => !k || fold([e.ticket_code, e.code, e.name, e.department, e.unit && t('unit.' + e.unit)].filter(Boolean).join(' ')).includes(k))
         .sort(byTicket);
     },
-    [employees, q]);
+    [employees, q, t]);
   const shown = filtered.slice(0, LIMIT);
   const allShownSelected = shown.length > 0 && shown.every((e) => selected.includes(e.id));
 
@@ -43,7 +44,7 @@ export default function ManualPicker({ employees, max, selected, onChange, onPub
           <thead>
             <tr>
               <th style={{ width: '2.5em' }}><input type="checkbox" checked={allShownSelected} onChange={toggleAll} aria-label={t('picker.selectAll')} /></th>
-              <th>{t('emp.ticket')}</th><th>{t('emp.code')}</th><th>{t('emp.name')}</th><th>{t('emp.department')}</th>
+              <th>{t('emp.ticket')}</th><th>{t('emp.code')}</th><th>{t('emp.name')}</th><th>{t('emp.department')}</th><th>{t('emp.unit')}</th><th>{t('picker.autoPrize')}</th>
             </tr>
           </thead>
           <tbody>
@@ -52,7 +53,7 @@ export default function ManualPicker({ employees, max, selected, onChange, onPub
               return (
                 <tr key={e.id} className={on ? 'sel' : ''} onClick={() => toggle(e.id)} style={{ cursor: 'pointer' }}>
                   <td><input type="checkbox" checked={on} disabled={!on && selected.length >= max} onChange={() => toggle(e.id)} onClick={(ev) => ev.stopPropagation()} /></td>
-                  <td>{e.ticket_code}</td><td>{e.code}</td><td>{e.name}</td><td>{e.department}</td>
+                  <td>{e.ticket_code}</td><td>{e.code}</td><td>{e.name}</td><td>{e.department}</td><td>{e.unit && t('unit.' + e.unit)}</td><td>{winOf(e, 'auto')?.prize_name}</td>
                 </tr>
               );
             })}

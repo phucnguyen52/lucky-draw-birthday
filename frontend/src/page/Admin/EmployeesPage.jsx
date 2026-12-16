@@ -6,11 +6,12 @@ import { useConfirm } from '../../components/Shared/ConfirmDialog.jsx';
 import Avatar from '../../components/Shared/Avatar.jsx';
 import FileButton from '../../components/Shared/FileButton.jsx';
 import Pager from '../../components/Shared/Pager.jsx';
+import UnitSelect from '../../components/Shared/UnitSelect.jsx';
 import TicketGenerator from './TicketGenerator.jsx';
-import { eligibleList, hasTickets } from '../../helpers/draw.js';
+import { eligibleList, hasTickets, winOf } from '../../helpers/draw.js';
 import { fold, byTicket } from '../../helpers/text.js';
 
-const EMPTY = { code: '', name: '', department: '', ticket_code: '' };
+const EMPTY = { code: '', name: '', department: '', unit: '', ticket_code: '' };
 const PAGE_SIZE = 50;
 
 export default function EmployeesPage() {
@@ -32,8 +33,8 @@ export default function EmployeesPage() {
   const save = () => run(async () => { await EmployeeService.update(edit.id, edit); setEdit(null); }, t('common.saved'));
   const del = async (e) => (await ask(t('emp.confirmDelete', { name: e.name || e.ticket_code || e.code }))) && run(() => EmployeeService.remove(e.id), t('common.deleted'));
   const upload = (e, file) => file && run(() => EmployeeService.uploadAvatar(e.id, file), t('emp.avatarUpdated'));
-  const setPrize = (e, prizeId) =>
-    run(() => EmployeeService.setPrize(e.id, prizeId), prizeId ? t('emp.awarded') : t('emp.revoked'));
+  const setPrize = (e, mode, prizeId) =>
+    run(() => EmployeeService.setPrize(e.id, mode, prizeId), prizeId ? t('emp.awarded') : t('emp.revoked'));
   const importXlsx = (file) => run(async () => {
     const r = await EmployeeService.importExcel(file, importMode);
     const msg = t('emp.importResult', { added: r.added, updated: r.updated, skipped: r.skipped });
@@ -47,9 +48,9 @@ export default function EmployeesPage() {
   const list = useMemo(() => {
     const k = fold(q.trim());
     return employees
-      .filter((e) => !k || fold([e.ticket_code, e.code, e.name, e.department].filter(Boolean).join(' ')).includes(k))
+      .filter((e) => !k || fold([e.ticket_code, e.code, e.name, e.department, e.unit && t('unit.' + e.unit)].filter(Boolean).join(' ')).includes(k))
       .sort(byTicket); // mã dự thưởng từ bé đến lớn
-  }, [employees, q]);
+  }, [employees, q, t]);
 
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const cur = Math.min(page, pages - 1);
@@ -70,7 +71,7 @@ export default function EmployeesPage() {
         <div className="stat"><b>{employees.length}</b>{t('emp.total')}</div>
         <div className="stat"><b>{employees.filter((e) => e.ticket_code).length}</b>{t('emp.ticketCount')}</div>
         <div className="stat"><b>{eligible}</b>{t('emp.eligible')}</div>
-        <div className="stat"><b>{employees.filter((e) => e.prize_id).length}</b>{t('emp.won')}</div>
+        <div className="stat"><b>{employees.filter((e) => e.wins?.length).length}</b>{t('emp.won')}</div>
       </div>
       {hasTickets(employees) && <div className="msg" style={{ background: '#eff6ff', color: '#1e40af' }}>{t('emp.ticketRule')}</div>}
 
@@ -80,6 +81,7 @@ export default function EmployeesPage() {
           <input placeholder={t('emp.code')} value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
           <input placeholder={t('emp.name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input placeholder={t('emp.department')} value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} />
+          <UnitSelect value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />
           <input placeholder={t('emp.ticket')} value={form.ticket_code} onChange={(e) => setForm({ ...form, ticket_code: e.target.value })} />
           <button className="btn">{t('common.add')}</button>
         </form>
@@ -123,13 +125,13 @@ export default function EmployeesPage() {
           <table className="fixed">
             <colgroup>
               <col className="w-cb" /><col className="w-photo" /><col className="w-ticket" /><col className="w-code" />
-              <col /><col className="w-dept" /><col className="w-prize" /><col className="w-act" />
+              <col /><col className="w-dept" /><col className="w-unit" /><col className="w-prize" /><col className="w-act" />
             </colgroup>
             <thead>
               <tr>
                 <th><input type="checkbox" checked={allOnPage} onChange={togglePage} aria-label={t('picker.selectAll')} /></th>
                 <th>{t('emp.photo')}</th><th>{t('emp.ticket')}</th><th>{t('emp.code')}</th><th>{t('emp.name')}</th>
-                <th>{t('emp.department')}</th><th>{t('emp.prize')}</th><th></th>
+                <th>{t('emp.department')}</th><th>{t('emp.unit')}</th><th>{t('emp.prize')}</th><th></th>
               </tr>
             </thead>
             <tbody>
@@ -148,14 +150,23 @@ export default function EmployeesPage() {
                     <td>{ed ? <input value={edit.code || ''} onChange={field('code')} /> : e.code}</td>
                     <td>{ed ? <input value={edit.name || ''} onChange={field('name')} /> : (e.name || <em className="muted">{t('common.unknown')}</em>)}</td>
                     <td>{ed ? <input value={edit.department || ''} onChange={field('department')} /> : e.department}</td>
+                    <td>{ed ? <UnitSelect value={edit.unit} onChange={field('unit')} /> : e.unit && t('unit.' + e.unit)}</td>
                     <td>
-                      <select value={e.prize_id || ''} onChange={(x) => setPrize(e, x.target.value)}>
-                        <option value="">{t('emp.noPrize')}</option>
-                        {prizes.filter((p) => p.remaining > 0 || p.id === e.prize_id).map((p) => (
-                          <option key={p.id} value={p.id}>{p.name} ({t('emp.left', { n: p.remaining })})</option>
-                        ))}
-                      </select>
-                      {e.prize_id && !e.confirmed && <span className="tag">{t('emp.pending')}</span>}
+                      {['auto', 'manual'].map((mode) => {
+                        const win = winOf(e, mode);
+                        return (
+                          <div key={mode} className="winrow">
+                            <small>{t('emp.' + mode)}</small>
+                            <select value={win?.prize_id || ''} onChange={(x) => setPrize(e, mode, x.target.value)}>
+                              <option value="">{t('emp.noPrize')}</option>
+                              {prizes.filter((p) => p.mode === mode && (p.remaining > 0 || p.id === win?.prize_id)).map((p) => (
+                                <option key={p.id} value={p.id}>{p.name} ({t('emp.left', { n: p.remaining })})</option>
+                              ))}
+                            </select>
+                            {win && !win.confirmed && <span className="tag">{t('emp.pending')}</span>}
+                          </div>
+                        );
+                      })}
                     </td>
                     <td className="act">
                       {ed ? (<><button className="btn small" onClick={save}>{t('common.save')}</button> <button className="btn ghost small" onClick={() => setEdit(null)}>{t('common.cancel')}</button></>)

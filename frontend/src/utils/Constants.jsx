@@ -40,3 +40,6 @@ export const SLOT_SOURCES = [
   ['ticket', 'sys.slotTicket'],
   ['employee', 'sys.slotEmployee'],
 ];
+
+// Đơn vị (chỉ hiển thị ở trang quản trị); tên hiển thị: t('unit.<mã>')
+export const UNITS = ['club', 'hotel', 'corp'];

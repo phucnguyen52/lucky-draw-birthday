@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTv, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
@@ -9,7 +10,8 @@ import { ADMIN_TABS } from '../../utils/Constants.jsx';
 
 // Khung trang quản trị: bắt buộc đăng nhập
 export default function MainLayout() {
-  const { online } = useDraw();
+  const { online, reload } = useDraw();
+  useEffect(() => { reload(); }, [reload]); // vào trang quản trị: tải lại để có cột đơn vị
   const { t } = useLang();
   const navigate = useNavigate();
   if (!getToken()) return <Navigate to="/admin/login" replace />;

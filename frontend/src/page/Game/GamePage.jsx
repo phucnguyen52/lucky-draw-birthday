@@ -11,6 +11,7 @@ import { sleep } from "../../helpers/time.js";
 import { useConfirm } from "../../components/Shared/ConfirmDialog.jsx";
 import {
   eligibleList,
+  allWins,
   slotCode,
   slotLen,
   charsetOf,
@@ -39,7 +40,7 @@ export default function GamePage() {
   const queue = useRef([]);
   const busy = useRef(false);
   const playing = useRef(new Set());
-  const closeRef = useRef(null); // hàm kết thúc màn hình kết quả (giải thủ công) khi bấm Đóng
+  const closeRef = useRef(null); // hàm kết thúc màn hình kết quả (giải thủ công): khi bấm Đóng hoặc khi có lượt mới
 
   /* ---------- âm thanh: chỉ phát trong lúc đang quay, hết lượt là dừng hẳn ---------- */
   const play = (id, loop) => {
@@ -79,7 +80,7 @@ export default function GamePage() {
       await sleep(duration * 1000);
       stopAll(); // hết hiệu ứng quay thì tắt âm thanh quay
     }
-    setHidden((h) => h.filter((id) => !winners.some((w) => w.id === id)));
+    setHidden((h) => h.filter((k) => !winners.some((w) => k === `${w.id}:${prize.id}`)));
     play(prize.sound_id || st().sound_result);
     // 1 người: giữ các ô đã dừng một lúc rồi mới hiện kết quả. Nhiều người: hàng ô không dừng ở mã nào, chuyển thẳng sang kết quả
     if (duration > 0 && !multi) await sleep(1300);
@@ -89,7 +90,7 @@ export default function GamePage() {
         const emps = ref.current.state.employees;
         if (
           winners.every((w) =>
-            emps.some((e) => e.id === w.id && e.prize_id && !e.confirmed),
+            allWins(emps).some((e) => e.id === w.id && e.prize_id === prize.id && !e.confirmed),
           )
         )
           break;
@@ -98,14 +99,15 @@ export default function GamePage() {
       setShow(null);
       return;
     }
-    // công bố ngay (giải thủ công): giữ màn hình kết quả cho tới khi bấm Đóng
+    // công bố ngay (giải thủ công): giữ màn hình kết quả cho tới khi bấm Đóng hoặc admin công bố / gán giải tiếp theo
     setShow({ prize, winners, duration, phase: "reveal" });
     await new Promise((resolve) => {
       closeRef.current = resolve;
+      if (queue.current.length) resolve(); // đã có lượt mới đang chờ: chuyển tiếp luôn
     });
     closeRef.current = null;
     stopAll();
-    play(st().sound_end);
+    if (!queue.current.length) play(st().sound_end); // tự chuyển sang lượt mới thì không phát âm kết thúc
     setShow(null);
   };
 
@@ -122,8 +124,9 @@ export default function GamePage() {
   useEffect(() => {
     const on = (job) => {
       if (!job.pending)
-        setHidden((h) => [...h, ...job.winners.map((w) => w.id)]);
+        setHidden((h) => [...h, ...job.winners.map((w) => `${w.id}:${job.prize.id}`)]);
       queue.current.push(job);
+      if (closeRef.current) closeRef.current(); // đang mở màn hình kết quả cũ: tự đóng để hiện kết quả mới
       pump();
     };
     const confirmed = () => {
@@ -192,7 +195,8 @@ export default function GamePage() {
     charset: charsetOf(employees, source),
   };
   const eligible = eligibleList(employees);
-  const pendingEmps = employees.filter((e) => e.prize_id && !e.confirmed);
+  const wins = allWins(employees);
+  const pendingEmps = wins.filter((e) => !e.confirmed);
   const pendingPrize = pendingEmps.length
     ? prizes.find((p) => p.id === pendingEmps[0].prize_id)
     : null;
@@ -202,9 +206,9 @@ export default function GamePage() {
   }, [pendingSig]); // có lượt chờ xác nhận mới: về trang 1
 
   const winnersOf = (pid) =>
-    employees
+    wins
       .filter(
-        (e) => e.prize_id === pid && e.confirmed && !hidden.includes(e.id),
+        (e) => e.prize_id === pid && e.confirmed && !hidden.includes(`${e.id}:${pid}`),
       )
       .sort(byTime);
   const autoPrizes = prizes.filter((p) => p.mode === "auto");

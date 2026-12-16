@@ -39,8 +39,8 @@ function EventForm({ s, notify }) {
           <LogoBox slot={2} file={s.event_logo2} notify={notify} />
         </div>
         <div className="grid2" style={{ gridTemplateColumns: '1fr' }}>
-          <label>{t('event.line1')}<input value={t1} maxLength={255} placeholder={t('event.line1Ph')} onChange={(e) => setT1(e.target.value)} /></label>
-          <label>{t('event.line2')}<input value={t2} maxLength={255} placeholder={t('event.line2Ph')} onChange={(e) => setT2(e.target.value)} /></label>
+          <label>{t('event.line1')}<textarea rows="2" value={t1} maxLength={255} placeholder={t('event.line1Ph')} onChange={(e) => setT1(e.target.value)} /></label>
+          <label>{t('event.line2')}<textarea rows="2" value={t2} maxLength={255} placeholder={t('event.line2Ph')} onChange={(e) => setT2(e.target.value)} /></label>
         </div>
         <div className="bar" style={{ marginTop: '1em' }}><button className="btn" onClick={save}>{t('common.saveChanges')}</button></div>
       </div>
