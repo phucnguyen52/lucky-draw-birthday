@@ -42,7 +42,8 @@ export default function ResultsOverlay({
   const a = (i) => (!isView && !multi ? ` cf cf${i}` : ""); // hiệu ứng xuất hiện lần lượt chỉ dùng cho màn hình 1 mã lớn
 
   // Bảo đảm mã không bao giờ tràn ra khỏi ô: ô nào chữ còn rộng hơn ô thì tự thu nhỏ chữ
-  const sig = slice.join("|");
+  const sig =
+    slice.join("|") + names.slice(cur * size, cur * size + size).join("|");
   useLayoutEffect(() => {
     const fit = () => {
       const g = gridRef.current;
@@ -58,6 +59,22 @@ export default function ResultsOverlay({
           fs *= 0.93;
           el.style.fontSize = fs + "px";
         }
+        // Tên dài xuống nhiều hàng: thu nhỏ chữ tên cho vừa chiều cao ô
+        const name = el.querySelector(".cname");
+        el.style.height = "";
+        if (!name) return;
+        name.style.fontSize = "";
+        let ns = parseFloat(getComputedStyle(name).fontSize);
+        for (
+          let i = 0;
+          i < 20 && el.scrollHeight > el.clientHeight && ns > 10;
+          i++
+        ) {
+          ns *= 0.93;
+          name.style.fontSize = ns + "px";
+        }
+        // vẫn không vừa (ô quá thấp): cho ô cao thêm, không cắt tên
+        if (el.scrollHeight > el.clientHeight) el.style.height = "auto";
       });
     };
     fit();
@@ -99,12 +116,12 @@ export default function ResultsOverlay({
         ) : (
           <>
             <div className={"cfprize" + a(2)}>{prize.name}</div>
-            {desc}
+            {/* {desc}
             {isView && (
               <div className="cfwon">
                 {t("game.drawn", { n: codes.length, total: prize.total_qty })}
               </div>
-            )}
+            )} */}
             {slice.length ? (
               <div
                 ref={gridRef}
