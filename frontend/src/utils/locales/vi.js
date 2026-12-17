@@ -124,5 +124,5 @@ export default {
   'event.line1': 'Dòng chữ 1', 'event.line1Ph': 'Ví dụ: Hội nghị tổng kết cuối năm 2025',
   'event.line2': 'Dòng chữ 2', 'event.line2Ph': 'Ví dụ: Bốc thăm trúng thưởng Lucky Draw',
   'event.saved': 'Đã lưu thông tin sự kiện', 'event.preview': 'Xem trước trên màn hình quay thưởng', 'event.empty': 'Chưa có thông tin sự kiện.',
-  'emp.unit': 'Đơn vị', 'emp.noUnit': 'Chưa chọn đơn vị', 'emp.auto': 'Tự động', 'emp.manual': 'Thủ công', 'picker.autoPrize': 'Giải tự động đã trúng', 'unit.club': 'Câu lạc bộ', 'unit.hotel': 'Khách sạn', 'unit.corp': 'Tổng công ty',
+  'emp.unit': 'Đơn vị', 'emp.noUnit': 'Chưa chọn đơn vị', 'emp.auto': 'Tự động', 'emp.manual': 'Thủ công', 'picker.autoPrize': 'Giải tự động đã trúng', 'unit.club': 'Câu lạc bộ', 'unit.hotel': 'Khách sạn', 'unit.external': 'Đơn vị ngoài', 'unit.corp': 'Tổng công ty',
 };

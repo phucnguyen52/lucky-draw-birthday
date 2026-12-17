@@ -42,4 +42,4 @@ export const SLOT_SOURCES = [
 ];
 
 // Đơn vị (chỉ hiển thị ở trang quản trị); tên hiển thị: t('unit.<mã>')
-export const UNITS = ['club', 'hotel', 'corp'];
+export const UNITS = ['club', 'hotel', 'corp', 'external'];

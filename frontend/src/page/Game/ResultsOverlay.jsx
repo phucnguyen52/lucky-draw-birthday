@@ -14,6 +14,7 @@ export default function ResultsOverlay({
   prize,
   codes,
   names = [],
+  departments = [], // chỉ dùng ở màn hình 1 người
   mode,
   page,
   onPage,
@@ -42,8 +43,7 @@ export default function ResultsOverlay({
   const a = (i) => (!isView && !multi ? ` cf cf${i}` : ""); // hiệu ứng xuất hiện lần lượt chỉ dùng cho màn hình 1 mã lớn
 
   // Bảo đảm mã không bao giờ tràn ra khỏi ô: ô nào chữ còn rộng hơn ô thì tự thu nhỏ chữ
-  const sig =
-    slice.join("|") + names.slice(cur * size, cur * size + size).join("|");
+  const sig = slice.join("|") + names.slice(cur * size, cur * size + size).join("|");
   useLayoutEffect(() => {
     const fit = () => {
       const g = gridRef.current;
@@ -65,11 +65,7 @@ export default function ResultsOverlay({
         if (!name) return;
         name.style.fontSize = "";
         let ns = parseFloat(getComputedStyle(name).fontSize);
-        for (
-          let i = 0;
-          i < 20 && el.scrollHeight > el.clientHeight && ns > 10;
-          i++
-        ) {
+        for (let i = 0; i < 20 && el.scrollHeight > el.clientHeight && ns > 10; i++) {
           ns *= 0.93;
           name.style.fontSize = ns + "px";
         }
@@ -109,6 +105,9 @@ export default function ResultsOverlay({
           <>
             <div className={"cfcode" + a(2)}>{codes[0]}</div>
             {names[0] && <div className={"cfname" + a(3)}>{names[0]}</div>}
+            {departments[0] && (
+              <div className={a(4)}>{departments[0]}</div>
+            )}
             <div className={"cfwon" + a(5)}>{t("game.won")}</div>
             <div className={"cfprize" + a(6)}>{prize.name}</div>
             {desc}
@@ -116,12 +115,12 @@ export default function ResultsOverlay({
         ) : (
           <>
             <div className={"cfprize" + a(2)}>{prize.name}</div>
-            {/* {desc}
+            {desc}
             {isView && (
               <div className="cfwon">
                 {t("game.drawn", { n: codes.length, total: prize.total_qty })}
               </div>
-            )} */}
+            )}
             {slice.length ? (
               <div
                 ref={gridRef}

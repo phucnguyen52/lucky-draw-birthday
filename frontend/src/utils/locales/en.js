@@ -124,5 +124,5 @@ export default {
   'event.line1': 'Text line 1', 'event.line1Ph': 'e.g. Annual Review Conference 2025',
   'event.line2': 'Text line 2', 'event.line2Ph': 'e.g. Lucky Draw',
   'event.saved': 'Event info saved', 'event.preview': 'Preview on the draw screen', 'event.empty': 'No event info yet.',
-  'emp.unit': 'Unit', 'emp.noUnit': 'No unit', 'emp.auto': 'Automatic', 'emp.manual': 'Manual', 'picker.autoPrize': 'Automatic prize won', 'unit.club': 'Club', 'unit.hotel': 'Hotel', 'unit.corp': 'Head office',
+  'emp.unit': 'Unit', 'emp.noUnit': 'No unit', 'emp.auto': 'Automatic', 'emp.manual': 'Manual', 'picker.autoPrize': 'Automatic prize won', 'unit.club': 'Club', 'unit.hotel': 'Hotel', 'unit.external': 'External', 'unit.corp': 'Head office',
 };

@@ -82,9 +82,7 @@ export default function GamePage() {
       await sleep(duration * 1000);
       stopAll(); // hết hiệu ứng quay thì tắt âm thanh quay
     }
-    setHidden((h) =>
-      h.filter((k) => !winners.some((w) => k === `${w.id}:${prize.id}`)),
-    );
+    setHidden((h) => h.filter((k) => !winners.some((w) => k === `${w.id}:${prize.id}`)));
     play(prize.sound_id || st().sound_result);
     // 1 người: giữ các ô đã dừng một lúc rồi mới hiện kết quả. Nhiều người: hàng ô không dừng ở mã nào, chuyển thẳng sang kết quả
     if (duration > 0 && !multi) await sleep(1300);
@@ -94,9 +92,7 @@ export default function GamePage() {
         const emps = ref.current.state.employees;
         if (
           winners.every((w) =>
-            allWins(emps).some(
-              (e) => e.id === w.id && e.prize_id === prize.id && !e.confirmed,
-            ),
+            allWins(emps).some((e) => e.id === w.id && e.prize_id === prize.id && !e.confirmed),
           )
         )
           break;
@@ -130,10 +126,7 @@ export default function GamePage() {
   useEffect(() => {
     const on = (job) => {
       if (!job.pending)
-        setHidden((h) => [
-          ...h,
-          ...job.winners.map((w) => `${w.id}:${job.prize.id}`),
-        ]);
+        setHidden((h) => [...h, ...job.winners.map((w) => `${w.id}:${job.prize.id}`)]);
       queue.current.push(job);
       if (closeRef.current) closeRef.current(); // đang mở màn hình kết quả cũ: tự đóng để hiện kết quả mới
       pump();
@@ -231,10 +224,7 @@ export default function GamePage() {
   const winnersOf = (pid) =>
     wins
       .filter(
-        (e) =>
-          e.prize_id === pid &&
-          e.confirmed &&
-          !hidden.includes(`${e.id}:${pid}`),
+        (e) => e.prize_id === pid && e.confirmed && !hidden.includes(`${e.id}:${pid}`),
       )
       .sort(byTime);
   const autoPrizes = prizes.filter((p) => p.mode === "auto");
@@ -362,6 +352,7 @@ export default function GamePage() {
       prize: spinPrize,
       codes: revealed.map(codeOf),
       names: revealed.map(nameOf),
+      departments: revealed.map((e) => e?.department || ""),
       mode: "result",
       page,
       onPage: setPage,
@@ -372,6 +363,7 @@ export default function GamePage() {
       prize: pendingPrize,
       codes: pendingEmps.map(codeOf),
       names: pendingEmps.map(nameOf),
+      departments: pendingEmps.map((e) => e?.department || ""),
       mode: "result",
       actions: true,
       page,
@@ -385,6 +377,7 @@ export default function GamePage() {
         prize: vp,
         codes: ws.map(codeOf),
         names: ws.map(nameOf),
+        departments: ws.map((e) => e?.department || ""),
         mode: "view",
         page: vPage,
         onPage: setVPage,

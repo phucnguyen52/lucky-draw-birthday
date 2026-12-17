@@ -30,10 +30,10 @@ const vi = {
   sysError: (p) => `Lỗi hệ thống: ${p.message}`,
   xlEmployees: 'Nhân viên', xlCode: 'Mã NV', xlName: 'Họ tên', xlDept: 'Bộ phận', xlPrize: 'Giải đã trúng',
   xlResults: 'Kết quả trúng thưởng', xlSummary: 'Tổng hợp', xlNo: 'STT', xlTime: 'Thời gian trúng', xlTicket: 'Mã dự thưởng',
-  unitInvalid: 'Đơn vị phải là: Câu lạc bộ, Khách sạn hoặc Tổng công ty',
-  unitRows: (p) => `Đơn vị không hợp lệ ở dòng ${p.rows}. Chỉ nhận: Câu lạc bộ, Khách sạn, Tổng công ty`,
+  unitInvalid: 'Đơn vị phải là: Câu lạc bộ, Khách sạn, Tổng công ty hoặc Đơn vị ngoài',
+  unitRows: (p) => `Đơn vị không hợp lệ ở dòng ${p.rows}. Chỉ nhận: Câu lạc bộ, Khách sạn, Tổng công ty, Đơn vị ngoài`,
   modeLocked: 'Giải đã có người trúng, không đổi được hình thức quay',
-  xlUnit: 'Đơn vị', unit_club: 'Câu lạc bộ', unit_hotel: 'Khách sạn', unit_corp: 'Tổng công ty', xlAutoPrize: 'Giải tự động', xlManualPrize: 'Giải thủ công',
+  xlUnit: 'Đơn vị', unit_club: 'Câu lạc bộ', unit_hotel: 'Khách sạn', unit_corp: 'Tổng công ty', unit_external: 'Đơn vị ngoài', xlAutoPrize: 'Giải tự động', xlManualPrize: 'Giải thủ công',
 };
 const en = {
   notLoggedIn: 'Not signed in or session expired',
@@ -67,10 +67,10 @@ const en = {
   sysError: (p) => `System error: ${p.message}`,
   xlEmployees: 'Employees', xlCode: 'Code', xlName: 'Full name', xlDept: 'Department', xlPrize: 'Prize won',
   xlResults: 'Winners', xlSummary: 'Summary', xlNo: 'No.', xlTime: 'Won at', xlTicket: 'Draw code',
-  unitInvalid: 'Unit must be: Club, Hotel or Head office',
-  unitRows: (p) => `Invalid unit on row(s) ${p.rows}. Allowed: Club, Hotel, Head office`,
+  unitInvalid: 'Unit must be: Club, Hotel, Head office or External',
+  unitRows: (p) => `Invalid unit on row(s) ${p.rows}. Allowed: Club, Hotel, Head office, External`,
   modeLocked: 'This prize already has winners, its draw mode cannot be changed',
-  xlUnit: 'Unit', unit_club: 'Club', unit_hotel: 'Hotel', unit_corp: 'Head office', xlAutoPrize: 'Automatic prize', xlManualPrize: 'Manual prize',
+  xlUnit: 'Unit', unit_club: 'Club', unit_hotel: 'Hotel', unit_corp: 'Head office', unit_external: 'External', xlAutoPrize: 'Automatic prize', xlManualPrize: 'Manual prize',
 };
 const zh = {
   notLoggedIn: '未登录或登录已过期',
@@ -104,10 +104,10 @@ const zh = {
   sysError: (p) => `系统错误：${p.message}`,
   xlEmployees: '员工', xlCode: '员工编号', xlName: '姓名', xlDept: '部门', xlPrize: '所获奖项',
   xlResults: '中奖名单', xlSummary: '汇总', xlNo: '序号', xlTime: '中奖时间', xlTicket: '抽奖码',
-  unitInvalid: '单位只能是：俱乐部、酒店或总公司',
-  unitRows: (p) => `第 ${p.rows} 行单位无效。仅限：俱乐部、酒店、总公司`,
+  unitInvalid: '单位只能是：俱乐部、酒店、总公司或外部单位',
+  unitRows: (p) => `第 ${p.rows} 行单位无效。仅限：俱乐部、酒店、总公司、外部单位`,
   modeLocked: '该奖项已有人中奖，不能更改抽奖方式',
-  xlUnit: '单位', unit_club: '俱乐部', unit_hotel: '酒店', unit_corp: '总公司', xlAutoPrize: '自动奖项', xlManualPrize: '手动奖项',
+  xlUnit: '单位', unit_club: '俱乐部', unit_hotel: '酒店', unit_corp: '总公司', unit_external: '外部单位', xlAutoPrize: '自动奖项', xlManualPrize: '手动奖项',
 };
 const dict = { vi, en, zh };
 

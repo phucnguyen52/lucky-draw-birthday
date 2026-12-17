@@ -725,6 +725,7 @@ button.ghostg:hover {
 }
 .cf4 {
   animation-delay: 0.9s;
+  font-size: clamp(1.7rem, 1.8vw, 1.7rem);
 }
 .cf5 {
   animation-delay: 1.1s;

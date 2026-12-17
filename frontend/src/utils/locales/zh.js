@@ -113,5 +113,5 @@ export default {
   'event.line1': '文字第 1 行', 'event.line1Ph': '例如：2025 年度总结大会',
   'event.line2': '文字第 2 行', 'event.line2Ph': '例如：幸运抽奖',
   'event.saved': '活动信息已保存', 'event.preview': '在抽奖大屏上的预览', 'event.empty': '暂无活动信息。',
-  'emp.unit': '单位', 'emp.noUnit': '未选择单位', 'emp.auto': '自动', 'emp.manual': '手动', 'picker.autoPrize': '已中的自动奖项', 'unit.club': '俱乐部', 'unit.hotel': '酒店', 'unit.corp': '总公司',
+  'emp.unit': '单位', 'emp.noUnit': '未选择单位', 'emp.auto': '自动', 'emp.manual': '手动', 'picker.autoPrize': '已中的自动奖项', 'unit.club': '俱乐部', 'unit.hotel': '酒店', 'unit.external': '外部单位', 'unit.corp': '总公司',
 };
